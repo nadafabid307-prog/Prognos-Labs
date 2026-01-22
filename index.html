@@ -1,0 +1,439 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prognos Labs: Premium AI consulting for CTOs and Founders. Specializing in Custom LLMs, Autonomous Agents, AI Consulting, and Data Engineering.">
+    <meta name="keywords" content="AI consulting, Custom LLMs, Autonomous Agents, Data Engineering, Prognos Labs">
+    <title>Prognos Labs - AI Consulting for the Future</title>
+    <!-- Google Fonts for futuristic feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Dark/Light Mode */
+        :root {
+            --bg-color: #121212; /* Dark background */
+            --text-color: #e0e0e0; /* Light text */
+            --accent-color: #0d6efd; /* Blue accent */
+            --secondary-bg: #1e1e1e; /* Darker sections */
+            --card-bg: #242424;
+            --border-color: #333;
+            --link-color: #4da6ff;
+            --button-bg: #0d6efd;
+            --button-text: #fff;
+            --toggle-bg: #fff;
+            --toggle-text: #000;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --accent-color: #0d6efd;
+            --secondary-bg: #e9ecef;
+            --card-bg: #fff;
+            --border-color: #dee2e6;
+            --link-color: #0d6efd;
+            --button-bg: #0d6efd;
+            --button-text: #fff;
+            --toggle-bg: #000;
+            --toggle-text: #fff;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Smooth scroll */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--secondary-bg);
+            z-index: 1000;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        #theme-toggle {
+            background-color: var(--toggle-bg);
+            color: var(--toggle-text);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(to right, #000, #1a237e); /* Futuristic gradient */
+            text-align: center;
+            padding: 6rem 1rem;
+            color: #fff;
+        }
+
+        #hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta {
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #0a58ca;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Case Studies */
+        .case-studies {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .case-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Features */
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .features-list li {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        /* FAQs */
+        .faq {
+            margin-bottom: 1rem;
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 1rem;
+            background-color: var(--card-bg);
+            border-radius: 4px;
+        }
+
+        .faq details[open] summary {
+            background-color: var(--secondary-bg);
+        }
+
+        /* Contact Form */
+        form {
+            display: grid;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Media Queries for Responsive Design (Mobile-First) */
+        @media (min-width: 768px) {
+            #hero h1 {
+                font-size: 3.5rem;
+            }
+
+            nav ul {
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .case-studies {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .case-studies {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark"> <!-- Default to dark mode -->
+
+    <!-- Header with Sticky Navbar -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#faqs">FAQs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">Toggle Light Mode</button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1>Empowering Tomorrow's Innovations with AI</h1>
+            <p>Prognos Labs: Your partner in cutting-edge AI solutions for CTOs and Founders.</p>
+            <button class="cta" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get in Touch</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Prognos Labs</h2>
+            <p>Prognos Labs is a premier AI consulting firm dedicated to transforming businesses through advanced artificial intelligence. We specialize in creating bespoke AI solutions that drive efficiency, innovation, and growth. Our team of experts works closely with CTOs and Founders to deliver futuristic technologies tailored to your needs.</p>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Custom LLMs</h3>
+                    <p>Build tailored Large Language Models to supercharge your applications with intelligent natural language processing.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Autonomous Agents</h3>
+                    <p>Develop self-operating AI agents that automate complex tasks and decision-making processes.</p>
+                </div>
+                <div class="service-card">
+                    <h3>AI Consulting</h3>
+                    <p>Expert guidance on AI strategy, implementation, and optimization for your business.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Data Engineering</h3>
+                    <p>Robust data pipelines and infrastructure to fuel your AI initiatives with high-quality data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies Section -->
+        <section id="case-studies">
+            <h2>Case Studies</h2>
+            <div class="case-studies">
+                <div class="case-card">
+                    <h3>Tech Startup Optimization</h3>
+                    <p>Implemented custom LLMs for a fintech startup, resulting in 40% improved customer engagement.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Enterprise Automation</h3>
+                    <p>Deployed autonomous agents for a manufacturing firm, reducing operational costs by 25%.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Healthcare Data Pipeline</h3>
+                    <p>Engineered data solutions for a health tech company, enhancing AI model accuracy by 35%.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <h2>Key Features</h2>
+            <ul class="features-list">
+                <li>Scalable AI architectures</li>
+                <li>Ethical AI practices</li>
+                <li>Rapid prototyping</li>
+                <li>Seamless integration</li>
+                <li>24/7 support</li>
+                <li>Customizable solutions</li>
+            </ul>
+        </section>
+
+        <!-- FAQs Section -->
+        <section id="faqs">
+            <h2>FAQs</h2>
+            <details class="faq">
+                <summary>What is Prognos Labs?</summary>
+                <p>An AI consulting firm focused on innovative solutions for businesses.</p>
+            </details>
+            <details class="faq">
+                <summary>Who are your clients?</summary>
+                <p>We serve CTOs and Founders from startups to enterprises.</p>
+            </details>
+            <details class="faq">
+                <summary>How do I get started?</summary>
+                <p>Contact us via the form below for a free consultation.</p>
+            </details>
+            <details class="faq">
+                <summary>What makes your AI solutions futuristic?</summary>
+                <p>We leverage the latest in LLMs, agents, and data engineering for cutting-edge results.</p>
+            </details>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form id="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="cta">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Prognos Labs. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Dark/Light Mode Toggle
+        const toggleButton = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Check localStorage for theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.setAttribute('data-theme', savedTheme);
+            toggleButton.textContent = savedTheme === 'dark' ? 'Toggle Light Mode' : 'Toggle Dark Mode';
+        }
+
+        toggleButton.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            toggleButton.textContent = newTheme === 'dark' ? 'Toggle Light Mode' : 'Toggle Dark Mode';
+        });
+
+        // Contact Form Submission (Placeholder)
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent! (This is a placeholder)');
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
+```
